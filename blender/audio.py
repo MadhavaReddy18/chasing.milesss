@@ -10,14 +10,13 @@ GA={}
 for m in {s['motion'] for s in SH_}:
     C=np.load(f'cycle_{m}.npz'); T=len(C['Outsole_L']); on={}
     for s in 'LR':
-        z=C[f'Outsole_{s}'][:,:,2].min(1); th=z.min()+.014; h=[i for i in range(T) if z[i]<th and z[i-1]>=th]
+        z=C[f'Outsole_{s}'][:,:,2].min(1); th=z.min()+.004; h=[i for i in range(T) if z[i]<th and z[i-1]>=th]
         # the contact that follows the longest time in the air
         def air(i):
             k=1
             while z[i-k]>=th and k<T: k+=1
             return k
         on[s]=max(h,key=air)
-        if m in('walk','stroll'): on[s]=int((C[f'Outsole_{s}'][:,:,1].mean(1).argmin()+5)%T)
     GA[m]=(T,on); print(m,T,on)
 # choose each shot's start phase so that its footfalls sit on the music grid
 strikes=[]; PHASE=[]
@@ -83,6 +82,16 @@ for b in range(nb):
 ir=rng.normal(0,1,int(1.3*SR))*np.exp(-np.arange(int(1.3*SR))/SR*4.2); ir=lp(ir,4200); ir/=np.sqrt((ir**2).sum())
 wet=fftconvolve(M,ir)[:n]*.22; Lm=M+wet; Rm=M+np.roll(wet,700)
 duck=np.ones(n)
-L=L*1.15+Lm*.85; R=R*1.15+Rm*.85
-f=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.0); X=np.stack([L,R],1)*f[:,None]; X=np.tanh(X/np.abs(X).max()*1.5); X*=.84/np.abs(X).max()
+# voiceover: one line per shot, music and steps dip under it
+import os,soundfile as sf
+from scipy.signal import resample_poly
+VO=np.zeros(n)
+for k in range(len(SH_)):
+    f=f'vo/ep{EP}_{k+1}.wav'
+    if os.path.exists(f):
+        a,sr=sf.read(f); a=resample_poly(a,SR//1000,sr//1000); i=int((5*k+.30)*SR); j=min(n,i+len(a)); VO[i:j]+=a[:j-i]
+VO=hp(VO,85)+bp(VO,2500,6000,1)*.18; act=lp((np.abs(VO)>.004).astype(float),4,1); act=np.clip(np.convolve(act,np.ones(2400)/2400,'same')*1.6,0,1)
+Lm=Lm*(1-.62*act); Rm=Rm*(1-.62*act); L=L*(1-.45*act); R=R*(1-.45*act)
+L=L*1.0+Lm*.72+VO*2.3; R=R*1.0+Rm*.72+VO*2.3
+f=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.0); X=np.stack([L,R],1)*f[:,None]; X=np.tanh(X/np.percentile(np.abs(X),99.9)*1.05); X*=.84/np.abs(X).max()
 w=wave.open(f'audio_{EP}.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((X*32767).astype('<i2').tobytes()); w.close(); print('rms',np.sqrt((X**2).mean()))

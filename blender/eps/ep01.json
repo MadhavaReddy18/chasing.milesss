@@ -66,9 +66,9 @@
   {
    "motion": "jog",
    "a": "3 days a week",
-   "b": "Rest a day in between. Save this.",
+   "b": "Rest a day in between",
    "pos": "t",
-   "vo": "Do it three days a week, with a rest day in between. Save this.",
+   "vo": "Do it three days a week. Rest a day in between. Follow for more!",
    "step": [
     0.6,
     0.5

@@ -180,6 +180,7 @@ def setup_runner():
     if MOTION in('walk','stroll'):
         k2=np.exp(-.5*(np.arange(-6,7)/1.6)**2); k2/=k2.sum(); g_=-low; c=np.convolve(np.concatenate([g_[-6:],g_,g_[:6]]),k2,'valid')-.001; CLEAR=c
     print('LIFT',c.min(),c.max(),'gap',(low+c).min(),(low+c).max())
+    c=np.zeros(T); CLEAR=c   # the bake already plants the feet on z=0
     for n in CHAR:
         CY[n]=CY[n]+np.array([0,0,1],'f')*c[:,None,None]; o=bpy.data.objects[n]; me=o.data; me.materials.clear(); me.materials.append(MAT[n.split('_')[0]]); 
         for p in me.polygons: p.material_index=0

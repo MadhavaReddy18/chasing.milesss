@@ -41,15 +41,16 @@ for b in arm.data.bones:
 order=[b for b in arm.data.bones]  # parents first
 order.sort(key=lambda b:len(b.parent_recursive))
 rest={b.name:np.array(b.matrix_local) for b in order}
+exec(open('plant.py').read())
 def pose_at(i,frame,blend=1.0):
     i=i%T; PM={}
     for b in order:
-        n=b.name; want=Qc[i,N.index(n)]@A[n]@rest[n][:3,:3] if n in N else (PM[b.parent.name]@np.linalg.inv(rest[b.parent.name])@rest[n])[:3,:3]
+        n=b.name; want=FIX[n][i] if n in FIX else Qc[i,N.index(n)]@A[n]@rest[n][:3,:3] if n in N else (PM[b.parent.name]@np.linalg.inv(rest[b.parent.name])@rest[n])[:3,:3]
         if blend<1:
             r1=R.from_matrix(want); r0=R.from_matrix(rest[n][:3,:3]); want=(r0*R.from_rotvec((r0.inv()*r1).as_rotvec()*blend)).as_matrix()
         base=PM[b.parent.name]@np.linalg.inv(rest[b.parent.name])@rest[n] if b.parent else rest[n]
         m=np.eye(4); m[:3,:3]=want; m[:3,3]=base[:3,3]
-        if not b.parent: m[:3,3]=rest[n][:3,3]+Lc[i]*blend
+        if not b.parent: m[:3,3]=rest[n][:3,3]+(Lc[i]+ROOT)*blend
         PM[n]=m; loc_=np.linalg.inv(base)@m; pb=arm.pose.bones[n]; pb.rotation_mode='QUATERNION'
         M=Matrix(loc_.tolist()); q=M.to_quaternion()
         if pb.get('lq') is not None and q.dot(__import__('mathutils').Quaternion(pb['lq']))<0: q.negate()

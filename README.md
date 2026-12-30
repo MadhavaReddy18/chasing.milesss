@@ -22,3 +22,4 @@ A reel is two files in `blender/eps/`: `epNN.json` (captions, voiceover, which m
 - Skies, textures and models: [Poly Haven](https://polyhaven.com) (CC0)
 - Runner body: [MPFB / MakeHuman](https://static.makehumancommunity.org/mpfb.html)
 - Running and walking motion: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu)
+- Voice: [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), an open text-to-speech voice (computer generated)
