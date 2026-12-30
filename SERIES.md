@@ -6,7 +6,7 @@ Four weeks for complete beginners. What comes after is planned once these are do
 
 | # | Reel | Status |
 |---|---|---|
-| 1 | Never run before? Your first run | re-rendering with voice and better foot landing |
+| 1 | Never run before? Your first run | done |
 | 2 | Easy pace: the talk test | rendering |
 | 3 | How to choose running shoes | planned |
 
