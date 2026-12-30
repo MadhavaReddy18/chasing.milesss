@@ -8,7 +8,7 @@ Four weeks for complete beginners. What comes after is planned once these are do
 |---|---|---|
 | 1 | Never run before? Your first run | done |
 | 2 | Easy pace: the talk test | done |
-| 3 | How to choose running shoes | rendering |
+| 3 | How to choose running shoes | done |
 
 ## Week 2: Build the habit
 

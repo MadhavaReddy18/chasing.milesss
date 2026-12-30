@@ -7,7 +7,9 @@ P='/usr/share/fonts/truetype/google-fonts/'; f1=ImageFont.truetype(P+'Poppins-Bo
 def lay(k):
     a,b,pos=TX[k]; im=Image.new('L',(W,H),0); d=ImageDraw.Draw(im); lines=a.split('\n'); lh=112; h=lh*len(lines)+84; y=290 if pos=='t' else 1270-h; y0=y; x=84
     im2=Image.new('L',(W,H),0); e=ImageDraw.Draw(im2)
-    for l in lines: d.text((x,y),l,font=f1,fill=255); y+=lh
+    for l in lines:
+        assert x+f1.getlength(l)<=1000, f"caption too wide: {l}"
+        d.text((x,y),l,font=f1,fill=255); y+=lh
     e.text((x+3,y+26),b,font=f2,fill=255); A=np.array(im,'f')/255; Bm=np.array(im2,'f')/255
     yy=np.arange(H)[:,None]; c=y0+h/2; sc=np.exp(-((yy-c)/(h*.78))**2)*np.ones((1,W)); sc=sc*np.linspace(1,.55,W)[None]
     return A,Bm,sc.astype('f')
