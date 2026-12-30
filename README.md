@@ -1,8 +1,9 @@
 # chasing.milesss
 
-3D training reels, from a first run to an Ironman (3.8 km swim, 180 km bike, 42.2 km run). Every reel is 30 seconds, vertical 1080x1920, made of 6 shots of 5 seconds.
+3D reels that help beginners start running. Every reel is 30 seconds, vertical 1080x1920, made of 6 shots of 5 seconds.
 
 - `reels/` : the finished videos, each with an Instagram caption and the voiceover lines
+- `later/` : reels kept for later
 - `SERIES.md` : the list of reels and what is done
 - `blender/` : the code that makes them (Blender Cycles through Python)
 
