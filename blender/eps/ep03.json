@@ -1,0 +1,7 @@
+{"slug":"03-running-shoes","title":"How to choose running shoes","shots":[
+{"motion":"jog","a":"Buying\nrunning shoes?","b":"Check these things first","pos":"t","vo":"Buying running shoes? Check these things first.","step":[0.8,0.8],"breath":0.02},
+{"motion":"jog","a":"Comfort first","b":"Not the brand or the colour","pos":"t","vo":"Comfort comes first. Not the brand, and not the colour.","step":[0,0.3],"breath":0},
+{"motion":"jog","a":"Leave a thumb\nof space","b":"In front of your longest toe","pos":"t","vo":"Leave a thumb of space in front of your longest toe.","step":[0,0.3],"breath":0},
+{"motion":"walk","a":"Shop in\nthe evening","b":"Your feet swell during the day","pos":"b","vo":"Shop in the evening, because your feet swell during the day.","step":[0.5,0.5],"breath":0.03},
+{"motion":"jog","a":"Change them after\n500 to 800 km","b":"Worn soles protect you less","pos":"t","vo":"Change them after five hundred to eight hundred kilometres.","step":[0.7,0.7],"breath":0.02},
+{"motion":"jog","a":"One good pair\nis enough","b":"To start running","pos":"t","vo":"One good pair is enough to start. Follow for more!","step":[0.5,0.5],"breath":0.04}]}
