@@ -18,9 +18,11 @@ elif S==4: # feet slow to a walk
     ground((4,-20),True,(3.2,6)); stand(20,-70)
     PH=ph(4); anim_runner(0,PH); C=camera(70)
     cam_anim(C,lambda t:((ez(t,2.9,2.5),ry(t)+ez(t,1.5,1.1),ez(t,.24,.18)),(0,ry(t)-.05,ez(t,.34,.28)),(.12,ry(t),.12)))
-elif S==5:
+elif S==5: # tighter, from the other side
+    WATCHCAM=lambda t:((bx-ez(t,.66,.56),by-ez(t,.30,.20),zb+ez(t,.10,.13)),(bx-.075,by+.012,zb+.055))
     exec(open('eps/watch.py').read())
 elif S==6: # high rear view, two long shadows
-    ground((8,-40),True,(3.2,8))
+    ground((8,-40),True,(3.2,8)); put=trees()
+    for i in range(70): put(i%2,rng.uniform(4,95),-85-rng.uniform(0,30),2.1)
     PH=ph(6); anim_runner(0,PH); duo(-1.2,.1,42); C=camera(50)
     cam_anim(C,lambda t:((ez(t,-3.2,-2.6),ry(t)+ez(t,8.4,9.2),ez(t,3.6,4.4)),(-.75,ry(t)+.2,.9),(-.5,ry(t),1.)))
