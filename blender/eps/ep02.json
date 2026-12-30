@@ -1,0 +1,7 @@
+{"slug":"02-talk-test","title":"Easy pace: the talk test","shots":[
+{"motion":"jog","a":"Running\ntoo fast?","b":"Try the talk test","pos":"t","vo":"Are you running too fast? Try the talk test.","step":[0.6,0.5],"breath":0.05},
+{"motion":"jog","a":"Say a full\nsentence","b":"Out loud, while you run","pos":"b","vo":"While you run, say a full sentence out loud.","step":[0.5,0.4],"breath":0.08},
+{"motion":"jog","a":"Can you talk?","b":"Good. That is your easy pace","pos":"t","vo":"Can you talk? Good. That is your easy pace.","step":[0.45,0.4],"breath":0.03},
+{"motion":"walk","a":"Gasping?","b":"Slow down, or walk for a bit","pos":"b","vo":"Gasping for air? Slow down, or walk for a bit.","step":[0.6,0.6],"breath":0.13},
+{"motion":"jog","a":"Forget\nthe watch","b":"Go by your breathing","pos":"t","vo":"Forget the watch. Go by your breathing.","step":[0,0.3],"breath":0,"pass":2.1},
+{"motion":"jog","a":"Most runs\nshould feel easy","b":"Save this for your next run","pos":"t","vo":"Most of your runs should feel easy. Save this for your next run.","step":[0.55,0.5],"breath":0.04}]}
