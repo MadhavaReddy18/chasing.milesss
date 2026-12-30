@@ -1,0 +1,42 @@
+{
+ "slug": "11-half-marathon",
+ "title": "Half marathon in 12 weeks",
+ "shots": [
+  {
+   "motion": "jog",
+   "a": "Train for a half\nmarathon",
+   "b": "Give yourself 12 weeks",
+   "pos": "t"
+  },
+  {
+   "motion": "jog",
+   "a": "Start here",
+   "b": "You can already run about 10 km",
+   "pos": "t"
+  },
+  {
+   "motion": "jog",
+   "a": "Run 3–4 days\na week",
+   "b": "Mostly easy. You can still talk.",
+   "pos": "b"
+  },
+  {
+   "motion": "jog",
+   "a": "One long run\na week",
+   "b": "Build from 6 km to 16 km",
+   "pos": "b"
+  },
+  {
+   "motion": "jog",
+   "a": "Running past\n90 minutes?",
+   "b": "Practise with water and carbs",
+   "pos": "t"
+  },
+  {
+   "motion": "jog",
+   "a": "Last 2 weeks:\nrun less",
+   "b": "Arrive fresh. Save this plan.",
+   "pos": "t"
+  }
+ ]
+}

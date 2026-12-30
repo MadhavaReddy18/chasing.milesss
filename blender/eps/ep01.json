@@ -1,0 +1,79 @@
+{
+ "slug": "01-first-run",
+ "title": "Never run before? Your first run",
+ "shots": [
+  {
+   "motion": "walk",
+   "a": "Never run\nbefore?",
+   "b": "Do this for your first run",
+   "pos": "t",
+   "vo": "Never run before? Do this for your first run.",
+   "step": [
+    0.8,
+    0.8
+   ],
+   "breath": 0.02
+  },
+  {
+   "motion": "walk",
+   "a": "First, walk\n5 minutes",
+   "b": "Brisk pace, to warm up",
+   "pos": "t",
+   "vo": "First, walk briskly for five minutes to warm up.",
+   "step": [
+    0.4,
+    0.4
+   ],
+   "breath": 0.02
+  },
+  {
+   "motion": "jog",
+   "a": "Run for\n60 seconds",
+   "b": "Slow enough to talk",
+   "pos": "t",
+   "vo": "Then run for sixty seconds, slow enough to talk.",
+   "step": [
+    0.5,
+    0.4
+   ],
+   "breath": 0.12
+  },
+  {
+   "motion": "walk",
+   "a": "Walk for\n90 seconds",
+   "b": "Get your breath back",
+   "pos": "b",
+   "vo": "Walk for ninety seconds and get your breath back.",
+   "step": [
+    0.4,
+    0.4
+   ],
+   "breath": 0.07
+  },
+  {
+   "motion": "jog",
+   "a": "Repeat\n8 times",
+   "b": "About 20 minutes in total",
+   "pos": "t",
+   "vo": "Repeat that eight times. That is about twenty minutes.",
+   "step": [
+    0,
+    0.3
+   ],
+   "breath": 0,
+   "pass": 2.1
+  },
+  {
+   "motion": "jog",
+   "a": "3 days a week",
+   "b": "Rest a day in between. Save this.",
+   "pos": "t",
+   "vo": "Do it three days a week, with a rest day in between. Save this.",
+   "step": [
+    0.6,
+    0.5
+   ],
+   "breath": 0.05
+  }
+ ]
+}
