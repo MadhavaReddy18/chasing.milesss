@@ -1,4 +1,4 @@
-_b=open('bench.py').read(); _b=_b[:_b.index('PH=ph(5);')].replace("('bananas_bunch',)","('none',)").replace("bpos=(bx+.03,by+.115,zb+.001)","bpos=(bx+.115,by+.052,zb+.001)").replace("to.location=(bx+.02,by-.225,zb+.001)","to.location=(bx+.10,by-.145,zb+.001)")
+_b=open('bench.py').read(); _b=_b[:_b.index('PH=54;')].replace("('bananas_bunch',)","('none',)").replace("bpos=(bx+.03,by+.115,zb+.001)","bpos=(bx+.115,by+.052,zb+.001)").replace("to.location=(bx+.02,by-.225,zb+.001)","to.location=(bx+.10,by-.145,zb+.001)")
 exec(_b)
 W=append('digital_wrist_watch'); R_=.0265; piv=.0165
 obs_=[]
