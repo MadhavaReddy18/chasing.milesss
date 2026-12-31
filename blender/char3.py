@@ -36,11 +36,18 @@ if __name__=='__main__':
         c.point_cache.frame_start=0; c.point_cache.frame_end=tot; return c
     sh_=bpy.data.objects['Shorts']; cloth(sh_,-.02,bend=.15); k=sh_.modifiers.new('c','COLLISION'); sh_.collision.thickness_outer=.004; sh_.collision.cloth_friction=4
     cloth(bpy.data.objects['Shirt'],-.03)
+    if MOTION=='knee':          # high knees push the shorts up: hold them softly to the thigh so they fall back
+        g_=sh_.vertex_groups['pin']
+        for v_ in sh_.data.vertices:
+            w_=0.
+            for q_ in v_.groups:
+                if q_.group==g_.index: w_=q_.weight
+            g_.add([v_.index],max(w_,.55),'REPLACE')
     w=bpy.data.objects.new('wind',None); sc.collection.objects.link(w); w.location=(0,-3,1); w.rotation_euler=(-np.pi/2,0,0)
     bpy.context.view_layer.objects.active=w; bpy.context.view_layer.update()
     try:
         with bpy.context.temp_override(object=w,active_object=w): bpy.ops.object.forcefield_toggle()
-        w.field.type='WIND'; w.field.strength=dict(jog=9,walk=3.5,stroll=2,run=12)[MOTION]; w.field.noise=2.5; w.field.flow=0
+        w.field.type='WIND'; w.field.strength=dict(jog=9,walk=3.5,stroll=2,run=12).get(MOTION,1.2); w.field.noise=2.5; w.field.flow=0
     except Exception as ex: print('wind',ex)
     names=[x.name for x in sc.objects if x.type=='MESH' and x.name!='Collide' and x.name!='pc']
     
@@ -85,7 +92,7 @@ if __name__=='__main__':
     rest_head=np.array(arm.data.bones['Head'].matrix_local); np.save('rest_head.npy',rest_head); np.save('rest_fore.npy',np.array(arm.data.bones['LeftForeArm'].matrix_local))
     bpy.ops.wm.save_as_mainfile(filepath='char_baked.blend')
     SKIP=1; exec(open('prev.py').read()); rows=[]
-    for i in (0,18,36,54,72):
+    for i in ([int(T*q/5) for q in range(5)] if INPLACE else (0,18,36,54,72)):
         for n in names:
             me=bpy.data.objects[n].data; me.vertices.foreach_set('co',cyc[n][i].ravel()); me.update()
         prev([((3,1,.95),(0,0,.95),1.95),((1.4,3,1.2),(0,0,.95),1.95)],f'/tmp/c{i}.png',res=(380,640),spp=8); rows.append(cv2.imread(f'/tmp/c{i}.png'))

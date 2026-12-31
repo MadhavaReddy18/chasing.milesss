@@ -14,7 +14,7 @@ Four weeks for complete beginners. What comes after is planned once these are do
 
 | # | Reel | Status |
 |---|---|---|
-| 4 | Warm up in 5 minutes | planned |
+| 4 | Warm up in 5 minutes | script and pictures ready |
 | 5 | Running form made simple | planned |
 | 6 | Rest days: why they matter | planned |
 

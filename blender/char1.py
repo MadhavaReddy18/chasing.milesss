@@ -6,7 +6,7 @@ bpy.ops.wm.open_mainfile(filepath='human.blend')
 arm=bpy.data.objects['Human.rig']; body=bpy.data.objects['Human']
 print(arm.matrix_world, body.matrix_world, body.parent)
 import os
-MOTION=os.environ.get('MOTION','jog'); CLIP={'jog':('02_03',40,91),'walk':('08_01',67,121),'stroll':('02_01',100,133),'run':('09_08',31,91)}[MOTION]
+MOTION=os.environ.get('MOTION','jog'); CLIP={'jog':('02_03',40,91),'walk':('08_01',67,121),'stroll':('02_01',100,133),'run':('09_08',31,91)}.get(MOTION,('08_01',67,121)); INPLACE=MOTION in('knee','bend','swing')
 J,D=parse(f'/home/claude/dl/{CLIP[0]}.bvh'); D=D[1:]; P,Q=fk(J,D); N=[j['n'] for j in J]
 T0,T=CLIP[1:]; _l=sum(np.linalg.norm(J[N.index(b)]['o']) for b in ('LeftLeg','LeftFoot')); S=.888/_l; print('leg units',_l)
 # loop: phase i in [0,T): blend(frame T0+i , frame T0+i-T or +T) near the seam
@@ -41,7 +41,8 @@ for b in arm.data.bones:
 order=[b for b in arm.data.bones]  # parents first
 order.sort(key=lambda b:len(b.parent_recursive))
 rest={b.name:np.array(b.matrix_local) for b in order}
-exec(open('plant.py').read())
+if INPLACE: exec(open('inplace.py').read())
+exec(open('plant0.py' if INPLACE else 'plant.py').read())
 def pose_at(i,frame,blend=1.0):
     i=i%T; PM={}
     for b in order:
@@ -70,7 +71,7 @@ if __name__=='__main__':
     import cv2; rows=[]
     for (loc_,rot) in (((5,0,.95),(np.pi/2,0,np.pi/2)),((0,5,.95),(np.pi/2,0,np.pi))):
         r=[]
-        for f in (1,16,31,46,61,76):
+        for f in [1+int(T*q/6) for q in range(6)] if INPLACE else (1,16,31,46,61,76):
             sc.frame_set(f); cam.location=loc_; cam.rotation_euler=rot; sc.render.filepath='/tmp/p.png'; bpy.ops.render.render(write_still=True); r.append(cv2.imread('/tmp/p.png'))
         rows.append(np.hstack(r))
-    cv2.imwrite('pose.jpg',np.vstack(rows))
+    cv2.imwrite(f'pose_{MOTION}.jpg',np.vstack(rows))

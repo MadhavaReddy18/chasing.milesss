@@ -173,6 +173,11 @@ VEL={}; SH=0.033    # sole height added so the lowest lug touches the track
 CLEAR=None
 def setup_runner():
     global CLEAR
+    # skin that the shorts always cover is removed (faces only), so it can never poke through
+    if MOTION in('knee','bend','swing'):
+        me=bpy.data.objects['Body'].data; R_=REST['Body']; sz=REST['Shorts']; lo,hi,xm=sz[:,2].min()+.07,sz[:,2].max()-.012,np.abs(sz[:,0]).max()+.01
+        hid=(R_[:,2]>lo)&(R_[:,2]<hi)&(np.abs(R_[:,0])<xm); bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(hid[v.index] for v in f.verts)],context='FACES_ONLY'); bm.to_mesh(me); bm.free(); print('hidden skin faces removed; verts',len(me.vertices),len(R_))
     low=np.minimum(CY['Outsole_L'][:,:,2].min(1),CY['Outsole_R'][:,:,2].min(1))
     stance=low<np.percentile(low,45); corr=np.where(low<0,-low,0) ; base=-np.percentile(low,25)
     c=np.maximum(-low,base-0.0) ; c=np.where(-low>base,-low,base)

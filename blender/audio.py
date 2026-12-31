@@ -16,14 +16,16 @@ for m in {s['motion'] for s in SH_}:
             k=1
             while z[i-k]>=th and k<T: k+=1
             return k
-        on[s]=max(h,key=air)
+        on[s]=max(h,key=air) if h else None      # None: this foot stays on the ground
+    if m in('swing','bend'): on={'L':None,'R':None}
     GA[m]=(T,on); print(m,T,on)
 # choose each shot's start phase so that its footfalls sit on the music grid
 strikes=[]; PHASE=[]
 for k,s in enumerate(SH_):
     T,on=GA[s['motion']]; g=np.ceil((5*k+.12)/BEAT)*BEAT-5*k   # first beat of the shot (s)
-    ph=(on['L']-g*120)%T; PHASE.append(float(ph))
+    ph=((on['L'] or 0)-g*120)%T; PHASE.append(float(ph))
     for sd in 'LR':
+        if on[sd] is None: continue
         q=((on[sd]-ph)%T)/120
         while q<5: strikes.append((5*k+q,sd,k)); q+=T/120
 json.dump(PHASE,open(f'eps/ep{EP}_phase.json','w')); strikes.sort(); print(len(strikes),[round(p,1) for p in PHASE])
