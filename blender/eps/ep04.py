@@ -3,7 +3,7 @@ if S==1:   # knees rise into the low sun, camera at knee height
     ground((3,-20),True,(3.2,7)); put=trees(); X0=0.
     for i in range(60): put(i%2,rng.uniform(26,75),rng.uniform(-85,-12),2.0)
     PH=ph(1); anim_runner(0,PH); C=camera(70)
-    cam_anim(C,lambda t:((-ez(t,2.35,2.0),ez(t,1.75,1.25),ez(t,.34,.42)),(-.02,-.13,ez(t,.62,.68)),(-.1,-.1,.75)))
+    cam_anim(C,lambda t:((-ez(t,2.45,2.2),ez(t,1.80,1.45),ez(t,.34,.40)),(-.02,-.13,ez(t,.61,.60)),(-.1,-.1,.75)))
 elif S==2: # brisk walk past the trees
     ground((3,-34),True,(3.2,12)); put=trees(); towers()
     for i in range(60): put(i%2,rng.uniform(34,85),rng.uniform(-120,-15),2.0)
