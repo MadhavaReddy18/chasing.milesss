@@ -3,5 +3,5 @@
 {"motion":"walk","a":"Brisk walk","b":"3 minutes","pos":"t","vo":"Start with a brisk walk, for three minutes.","step":[0.55,0.5],"breath":0.02},
 {"motion":"knee","a":"Knee lifts","b":"30 seconds","pos":"t","vo":"Then do knee lifts, for thirty seconds.","step":[0.6,0.5],"breath":0},
 {"motion":"swing","a":"Leg swings","b":"10 on each leg","pos":"t","vo":"Swing each leg ten times. Hold something for balance.","step":[0,0],"breath":0},
-{"motion":"bend","a":"Small knee bends","b":"10 times","pos":"t","vo":"Now do ten small knee bends.","step":[0,0],"breath":0},
+{"motion":"bend","a":"Knee bends","b":"10 small ones","pos":"t","vo":"Now do ten small knee bends.","step":[0,0],"breath":0},
 {"motion":"jog","a":"Now start\nslowly","b":"You are ready to run","pos":"t","vo":"You're ready. Start slowly. Follow for more!","step":[0.55,0.5],"breath":0.04}]}
