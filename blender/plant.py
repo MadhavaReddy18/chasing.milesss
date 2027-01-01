@@ -32,7 +32,10 @@ def plant():
         a0,ln=best; idx=lambda x:(a0+x)%T
         mid=[idx(int(ln*q)) for q in np.linspace(.32,.52,8)]
         Db=Ro_.from_matrix(D[mid]).mean().as_matrix(); e=Ro_.from_matrix(Db).as_euler('ZXY',degrees=True); ty=np.radians(5*s); Z=Ro_.from_euler('z',ty).as_matrix()
-        Dn=D@Db.T@Z; E_=Ro_.from_matrix(Dn).as_euler('ZXY',degrees=True)
+        Dn=D@Db.T@Z
+        if globals().get('VAR'):      # tip the foot just before and at landing
+            for x in range(-26,16): Dn[idx(x)]=Dn[idx(x)]@Ro_.from_euler('x',VAR['p']*(sm((x+26)/20) if x<-2 else 1-sm((x+2)/14)),degrees=True).as_matrix()
+        E_=Ro_.from_matrix(Dn).as_euler('ZXY',degrees=True)
         w=np.zeros(T)
         for x in range(-9,ln+7): w[idx(x)]=sm((x+9)/9) if x<0 else (1 if x<ln else 1-sm((x-ln+1)/7))
         Rf=np.zeros((T,3,3)); Rt=np.zeros((T,3,3))
@@ -47,11 +50,12 @@ def plant():
     zl={sd:np.array([lows(sd,i,G0[i],info[sd]['Rf'][i],info[sd]['Rt'][i])[:,2].min() for i in range(T)]) for sd in info}
     st={sd:[(info[sd]['a0']+x)%T for x in range(info[sd]['ln'])] for sd in info}
     base=np.mean([zl[sd][st[sd]].mean() for sd in st]); root=np.array([0,0,-base-.004]); print('root lift',root[2])
+    fy=lambda y:(VAR['k']*y-VAR['d']) if globals().get('VAR') else y      # fore-aft place of the ankle (forward is -Y)
     # lower the hips just enough that a nearly straight leg still reaches the ground
     need=0
     for sd in ('Left','Right'):
         for i in st[sd]:
-            g=_glob(i,root=root); hip,kn,an=[g[sd+k][:3,3] for k in('UpLeg','Leg','Foot')]; tg=an+np.array([0,0,-(zl[sd][i]+root[2])-.0008]); mx=(np.linalg.norm(kn-hip)+np.linalg.norm(an-kn))*.997; r=tg-hip; hr=r[0]**2+r[1]**2
+            g=_glob(i,root=root); hip,kn,an=[g[sd+k][:3,3] for k in('UpLeg','Leg','Foot')]; tg=an+np.array([0,fy(an[1])-an[1],-(zl[sd][i]+root[2])-.0008]); mx=(np.linalg.norm(kn-hip)+np.linalg.norm(an-kn))*.997; r=tg-hip; hr=r[0]**2+r[1]**2
             need=max(need,-r[2]-np.sqrt(max(mx*mx-hr,1e-6)))
     print('hips lowered mm',round(need*1000,1)); root=root-np.array([0,0,need])
     for sd in ('Left','Right'):
@@ -63,7 +67,7 @@ def plant():
         dz=_circ(dz,1.3); print(sd,'ankle shift mm',(dz.min()*1000).round(1),(dz.max()*1000).round(1))
         U,L_,F,To=[sd+k for k in('UpLeg','Leg','Foot','ToeBase')]; fu=np.zeros((T,3,3)); fl=np.zeros((T,3,3))
         for i in range(T):
-            g=_glob(i,root=root); hip=g[U][:3,3]; kn=g[L_][:3,3]; an=g[F][:3,3]; tg=an+np.array([0,0,dz[i]]); l1=np.linalg.norm(kn-hip); l2=np.linalg.norm(an-kn)
+            g=_glob(i,root=root); hip=g[U][:3,3]; kn=g[L_][:3,3]; an=g[F][:3,3]; tg=an+np.array([0,fy(an[1])-an[1],dz[i]]); l1=np.linalg.norm(kn-hip); l2=np.linalg.norm(an-kn)
             ax=tg-hip; dist=min(np.linalg.norm(ax),(l1+l2)*.9985); ax/=np.linalg.norm(ax); side=kn-hip-ax*((kn-hip)@ax); 
             if np.linalg.norm(side)<.004: side=np.array([0,-1.,0]); side-=ax*(side@ax)
             side/=np.linalg.norm(side); c=(l1*l1+dist*dist-l2*l2)/(2*l1*dist); k2=hip+ax*l1*c+side*l1*np.sqrt(max(0,1-c*c)); a2=hip+ax*dist

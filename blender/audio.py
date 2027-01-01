@@ -22,12 +22,12 @@ for m in {s['motion'] for s in SH_}:
 # choose each shot's start phase so that its footfalls sit on the music grid
 strikes=[]; PHASE=[]
 for k,s in enumerate(SH_):
-    T,on=GA[s['motion']]; g=np.ceil((5*k+.12)/BEAT)*BEAT-5*k   # first beat of the shot (s)
-    ph=((on['L'] or 0)-g*120)%T; PHASE.append(float(ph))
+    T,on=GA[s['motion']]; sl=s.get('slow',1); g=np.ceil((5*k+.12)/BEAT)*BEAT-5*k   # first beat of the shot (s)
+    ph=((on['L'] or 0)-g*120*sl)%T; PHASE.append(float(ph))
     for sd in 'LR':
         if on[sd] is None: continue
-        q=((on[sd]-ph)%T)/120
-        while q<5: strikes.append((5*k+q,sd,k)); q+=T/120
+        q=((on[sd]-ph)%T)/120/sl
+        while q<5-.02: strikes.append((5*k+q,sd,k)); q+=T/120/sl
 json.dump(PHASE,open(f'eps/ep{EP}_phase.json','w')); strikes.sort(); print(len(strikes),[round(p,1) for p in PHASE])
 if len(sys.argv)>2: sys.exit()
 L=np.zeros(n);R=np.zeros(n)
@@ -74,6 +74,7 @@ for b in range(nb):
     pad=sum(sum(np.sin(2*np.pi*hz(k)*(1+d)*q+k)/(h) *(1 if h==1 else 0) for h in (1,)) +.35*np.sin(2*np.pi*hz(k)*2*(1+d)*q) for k in ch[1:] for d in (-.0018,.0018)); m_add(lp(pad*env,1500),s,.020)
     if b>=1:
         for e in range(8):
+            if SH_[min(5,int((s+e*B)//5))].get('nodrum'): continue
             if e%2==0:
                 k=int(.34*SR); r=np.arange(k)/SR; m_add(np.sin(2*np.pi*(46*r-.95*np.exp(-r*42)))*np.exp(-r*11),s+e*B,.30 if e%4==0 else .16)
             k=int(.05*SR); r=np.arange(k)/SR; m_add(hp(rng.normal(0,1,k),7000)*np.exp(-r*90),s+(e+.5)*B,.035)
@@ -92,8 +93,11 @@ for k in range(len(SH_)):
     f=f'vo/ep{EP}_{k+1}.wav'
     if os.path.exists(f):
         a,sr=sf.read(f); a=resample_poly(a,SR//1000,sr//1000); i=int((5*k+.30)*SR); j=min(n,i+len(a)); VO[i:j]+=a[:j-i]
-VO=hp(VO,85)+bp(VO,2500,6000,1)*.18; act=lp((np.abs(VO)>.004).astype(float),4,1); act=np.clip(np.convolve(act,np.ones(2400)/2400,'same')*1.6,0,1)
-Lm=Lm*(1-.62*act); Rm=Rm*(1-.62*act); L=L*(1-.45*act); R=R*(1-.45*act)
+act=lp((np.abs(VO)>.004).astype(float),3,1); act=np.clip(np.convolve(act,np.ones(2400)/2400,'same')*1.6,0,1)
+Lm=Lm*(1-.66*act); Rm=Rm*(1-.66*act); L=L*(1-.55*act); R=R*(1-.55*act)
 L=L*1.0+Lm*.72+VO*2.3; R=R*1.0+Rm*.72+VO*2.3
-f=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.0); X=np.stack([L,R],1)*f[:,None]; X=np.tanh(X/np.percentile(np.abs(X),99.9)*1.05); X*=.84/np.abs(X).max()
+f=np.minimum(1,t/.15)*np.minimum(1,(D-t)/1.0); X=np.stack([L,R],1)*f[:,None]; 
+from scipy.ndimage import maximum_filter1d,gaussian_filter1d
+X=X/np.sqrt((X**2).mean())*.135                                  # level, then a look-ahead limiter (no distortion)
+pk=maximum_filter1d(np.abs(X).max(1),int(.012*SR)); g_=np.minimum(1,.80/np.maximum(pk,1e-6)); g_=gaussian_filter1d(g_,int(.0035*SR)); X=X*g_[:,None]; print('limiter max dB',20*np.log10(g_.min()),'peak',np.abs(X).max()); X=np.clip(X,-.86,.86)
 w=wave.open(f'audio_{EP}.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((X*32767).astype('<i2').tobytes()); w.close(); print('rms',np.sqrt((X**2).mean()))

@@ -6,7 +6,7 @@ bpy.ops.wm.open_mainfile(filepath='human.blend')
 arm=bpy.data.objects['Human.rig']; body=bpy.data.objects['Human']
 print(arm.matrix_world, body.matrix_world, body.parent)
 import os
-MOTION=os.environ.get('MOTION','jog'); CLIP={'jog':('02_03',40,91),'walk':('08_01',67,121),'stroll':('02_01',100,133),'run':('09_08',31,91)}.get(MOTION,('08_01',67,121)); INPLACE=MOTION in('knee','bend','swing')
+MOTION=os.environ.get('MOTION','jog'); CLIP={'jog':('02_03',40,91),'walk':('08_01',67,121),'stroll':('02_01',100,133),'run':('09_08',31,91),'over':('02_03',40,91),'quick':('02_03',40,91),'mid':('02_03',40,91),'heel':('02_03',40,91)}.get(MOTION,('08_01',67,121)); INPLACE=MOTION in('knee','bend','swing')
 J,D=parse(f'/home/claude/dl/{CLIP[0]}.bvh'); D=D[1:]; P,Q=fk(J,D); N=[j['n'] for j in J]
 T0,T=CLIP[1:]; _l=sum(np.linalg.norm(J[N.index(b)]['o']) for b in ('LeftLeg','LeftFoot')); S=.888/_l; print('leg units',_l)
 # loop: phase i in [0,T): blend(frame T0+i , frame T0+i-T or +T) near the seam
@@ -41,8 +41,19 @@ for b in arm.data.bones:
 order=[b for b in arm.data.bones]  # parents first
 order.sort(key=lambda b:len(b.parent_recursive))
 rest={b.name:np.array(b.matrix_local) for b in order}
+# landing variants of the jog: k scales the step length, d moves the landing forward (m), p tips the toes (+down) at landing, n frames
+VAR={'over':dict(k=1.26,d=.13,p=-15,n=91),'quick':dict(k=.84,d=.0,p=3,n=83),'mid':dict(k=1.,d=-.01,p=9,n=91),'heel':dict(k=1.02,d=.01,p=-13,n=91)}.get(MOTION)
+if VAR:
+    if VAR['n']!=T:
+        n_=VAR['n']; q_=np.zeros((n_,)+Qc.shape[1:]); l_=np.zeros((n_,3))
+        for i in range(n_):
+            x=i*T/n_; a=int(x); b=(a+1)%T; f_=x-a; l_[i]=Lc[a]*(1-f_)+Lc[b]*f_
+            for j in range(len(J)): r0=R.from_matrix(Qc[a,j]); q_[i,j]=(r0*R.from_rotvec((r0.inv()*R.from_matrix(Qc[b,j])).as_rotvec()*f_)).as_matrix()
+        Qc,Lc=q_,l_; vel=vel*T/n_; T=n_
+    if MOTION=='quick': Lc[:,2]=Lc[:,2].mean()+(Lc[:,2]-Lc[:,2].mean())*.75
 if INPLACE: exec(open('inplace.py').read())
 exec(open('plant0.py' if INPLACE else 'plant.py').read())
+if VAR: vel=vel*VAR['k']
 def pose_at(i,frame,blend=1.0):
     i=i%T; PM={}
     for b in order:

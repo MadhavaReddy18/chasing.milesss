@@ -15,4 +15,4 @@ mkdir -p $ROOT/voice; V=https://github.com/thewh1teagle/kokoro-onnx/releases/dow
 curl -sSL -o $ROOT/voice/voices.bin $V/voices-v1.0.bin; curl -sSL -o $ROOT/voice/kokoro.onnx $V/kokoro-v1.0.onnx
 cd $ROOT/work
 python3.13 human.py; python3.13 hands.py; python3.13 char2.py
-for m in walk jog knee bend swing; do MOTION=$m python3.13 char3.py; done
+for m in walk jog knee bend swing over mid heel quick; do MOTION=$m python3.13 char3.py; done

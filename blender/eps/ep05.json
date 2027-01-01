@@ -1,0 +1,91 @@
+{
+ "slug": "05-foot-landing",
+ "title": "Is your foot landing right?",
+ "shots": [
+  {
+   "motion": "jog",
+   "slow": 0.25,
+   "a": "Is your foot\nlanding right?",
+   "b": "Check this",
+   "pos": "t",
+   "vo": "Where does your foot land when you run? Check this.",
+   "step": [
+    1.0,
+    0.9
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "over",
+   "slow": 0.3333333333333333,
+   "a": "Too far\nin front",
+   "b": "It works like a brake",
+   "icon": "x",
+   "pos": "t",
+   "vo": "Reaching too far in front works like a brake.",
+   "step": [
+    0.9,
+    0.8
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "jog",
+   "slow": 0.3333333333333333,
+   "a": "Close to\nyour body",
+   "b": "Knee slightly bent",
+   "icon": "ok",
+   "pos": "t",
+   "vo": "Land close to your body, with a soft knee.",
+   "step": [
+    0.6,
+    0.5
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "heel",
+   "slow": 0.3333333333333333,
+   "a": "Heel or midfoot?",
+   "b": "Both can be fine",
+   "pos": "t",
+   "vo": "Heel or midfoot? Both can be fine. Don't force it.",
+   "step": [
+    0.6,
+    0.6
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "quick",
+   "a": "Shorter,\nquicker steps",
+   "b": "Easier on your knees",
+   "pos": "t",
+   "vo": "Take shorter, quicker steps. It's easier on your knees.",
+   "step": [
+    0.7,
+    0.6
+   ],
+   "breath": 0,
+   "nodrum": 1
+  },
+  {
+   "motion": "jog",
+   "a": "Land softly",
+   "b": "Stay relaxed",
+   "pos": "t",
+   "vo": "Land softly, and stay relaxed. Follow for more!",
+   "step": [
+    0.5,
+    0.5
+   ],
+   "breath": 0.03
+  }
+ ],
+ "extra": [
+  {
+   "motion": "mid",
+   "slow": 0.3333333333333333
+  }
+ ]
+}
