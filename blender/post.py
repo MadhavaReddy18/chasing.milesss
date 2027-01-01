@@ -42,7 +42,7 @@ def guides(im,k,j,a):        # dashed line straight down from the hips, and a ba
         while j-c>=0 and G_[j-c][sd][2]<.006 and c<40: c+=1
         if c==0 or c>=12: continue
         f0=G_[j-c+1][sd][3]; 
-        if f0<.05: continue
+        if f0<.05 or o[sd][3]<.05: continue
         fa=min(1,c/1.5)*min(1,(12-c)/4); fx,fy=px(o[sd]); y=gy+44*s2; A_=int(255*fa)
         d.line([(gx,y),(fx,y)],fill=col+(A_,),width=18*s2)
         for x in(gx,fx): d.line([(x,y-26*s2),(x,y+26*s2)],fill=col+(A_,),width=11*s2)
@@ -54,7 +54,7 @@ def shift(a,dy): return cv2.warpAffine(a,np.float32([[1,0,0],[0,1,dy]]),(W,H))
 def ease(x): x=min(max(x,0),1); return 1-(1-x)**3
 def frame(i):
     k,j=divmod(i,120); K0,J0=k,j
-    im=cv2.imread(f'{src}/s{k+1}_{j:04d}.png') if k!=3 else np.vstack([cv2.imread(f'{src}/s{q}_{j:04d}.png') for q in(4,7)])
+    im=cv2.imread(f'{src}/s{k+1}_{j:04d}.png') if not(k==3 and INFO.get('extra')) else np.vstack([cv2.imread(f'{src}/s{q}_{j:04d}.png') for q in(4,7)])
     im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f'); bl=cv2.GaussianBlur(im,(0,0),1.6); im=im+(im-bl)*.75; bl=cv2.GaussianBlur(im,(0,0),14); im=im+(im-bl)*.08
     hi=np.clip(cv2.GaussianBlur(np.clip(im-205,0,50),(0,0),26),0,50); im=im+hi*.45; im*=vig
     t0,t1=0,120
@@ -67,7 +67,7 @@ def frame(i):
     im=im*(1-A2[...,None])+A2[...,None]*np.array([246,250,252],'f'); im=im*(1-B2[...,None])+B2[...,None]*np.array([150,226,244],'f')
     if K0 in GD:
         im=guides(im,K0,J0,min(1,max(0,(J0-3)/8))*out_); y0=290; im=paste(im,BD[K0],W-84-116,y0+14,b)
-    if K0==3:
+    if K0==3 and INFO.get('extra'):
         im[H//2-5:H//2+5]=im[H//2-5:H//2+5]*.0+248
         for q in(0,1): im=paste(im,CH[q],84,H//2*(q+1)-150-(0 if q==0 else 150),ease((J0-16-q*10)/10)*out_)
     return np.clip(im,0,255).astype('uint8')

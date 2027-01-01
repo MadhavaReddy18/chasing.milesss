@@ -15,7 +15,7 @@ Four weeks for complete beginners. What comes after is planned once these are do
 | # | Reel | Status |
 |---|---|---|
 | 4 | Warm up in 5 minutes | done |
-| 5 | Running form made simple | planned |
+| 5 | Is your foot landing right? | done |
 | 6 | Rest days: why they matter | planned |
 
 ## Week 3: Run better
