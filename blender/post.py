@@ -14,6 +14,12 @@ def lay(k):
     yy=np.arange(H)[:,None]; c=y0+h/2; sc=np.exp(-((yy-c)/(h*.78))**2)*np.ones((1,W)); sc=sc*np.linspace(1,.55,W)[None]
     return A,Bm,sc.astype('f')
 LAY=[lay(k) for k in range(7)]
+fc=ImageFont.truetype(P+'Poppins-Bold.ttf',330); CNT={k:s['count'] for k,s in enumerate(INFO['shots']) if s.get('count')}; _c={}
+def num(v):                  # the big step counter
+    if v not in _c: im=Image.new('L',(W,H),0); ImageDraw.Draw(im).text((70,170),str(v),font=fc,fill=255); _c[v]=np.array(im,'f')/255
+    return _c[v]
+for k in CNT:                # its small line sits under the number
+    im=Image.new('L',(W,H),0); ImageDraw.Draw(im).text((88,560),INFO['shots'][k]['b'],font=ImageFont.truetype(P+'Poppins-Bold.ttf',66),fill=255); yy=np.arange(H)[:,None]; sc_=np.exp(-((yy-420)/330)**2)*np.ones((1,W))*np.linspace(1,.55,W)[None]; LAY[k]=(num(0),np.array(im,'f')/255,sc_.astype('f'))
 SS=4
 def badge(kind,r,col):       # round badge with a cross or a tick, drawn large and scaled down
     R_=r*SS; im=Image.new('RGBA',(2*R_,2*R_),(0,0,0,0)); d=ImageDraw.Draw(im); d.ellipse((0,0,2*R_-1,2*R_-1),fill=col+(255,)); w=int(R_*.24); q=lambda *p:[(R_+a*R_,R_+b*R_) for a,b in p]
@@ -60,7 +66,9 @@ def frame(i):
     t0,t1=0,120
     if k==5 and j<SW: t1=SW
     elif k==5: k,t0,t1=6,SW-4,130
-    A,B,S=LAY[k]; q=j-t0; r=t1-j; out_=1-ease((9-r)/7) if r<9 else 1
+    A,B,S=LAY[k]
+    if k in CNT: A=num(int(round(CNT[k]*(1-(1-min(1,max(0,(j-8)/64)))**2.2))))
+    q=j-t0; r=t1-j; out_=1-ease((9-r)/7) if r<9 else 1
     a=ease((q-5)/11)*out_; b=ease((q-12)/11)*out_; j=q
     im=im*(1-S[...,None]*.42*a); sh=cv2.GaussianBlur(A,(0,0),10)*a*.45; im*=(1-sh[...,None]); A2=shift(A,(1-ease((j-5)/11))*34)*a; B2=shift(B,(1-ease((j-12)/11))*24)*b
     lum=im.mean(2,keepdims=True)/255; g=G[(i*7)%9]; g=np.roll(g,((i*131)%H,(i*57)%W),(0,1)); im=im+g[...,None]*(5.2*(1-.5*lum))

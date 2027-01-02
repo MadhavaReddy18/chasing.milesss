@@ -1,0 +1,115 @@
+{
+ "slug": "06-my-run-in-3d",
+ "title": "My run in 3D: 177 steps a minute",
+ "beat": 0.3375,
+ "shots": [
+  {
+   "motion": "me",
+   "a": "How many\nsteps a minute?",
+   "b": "Make a guess",
+   "pos": "t",
+   "vo": [
+    [
+     "f",
+     "How many steps do you take in one minute?"
+    ]
+   ],
+   "step": [
+    1.0,
+    0.9
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "me",
+   "a": "A real run,\nnow in 3D",
+   "b": "Same rhythm, same outfit",
+   "pos": "t",
+   "vo": [
+    [
+     "m",
+     "This runner copies the rhythm of a real morning run."
+    ]
+   ],
+   "step": [
+    0.55,
+    0.5
+   ],
+   "breath": 0.02
+  },
+  {
+   "motion": "me",
+   "a": "",
+   "b": "steps a minute",
+   "count": 177,
+   "pos": "t",
+   "vo": [
+    [
+     "m",
+     "About one hundred and seventy seven steps a minute."
+    ]
+   ],
+   "step": [
+    0.6,
+    0.5
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "me",
+   "a": "Short,\nquick steps",
+   "b": "Land close to your body",
+   "pos": "t",
+   "vo": [
+    [
+     "m",
+     "Short, quick steps help you land close to your body."
+    ]
+   ],
+   "step": [
+    0.9,
+    0.8
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "me",
+   "a": "Count yours",
+   "b": "30 seconds, then double it",
+   "pos": "t",
+   "vo": [
+    [
+     "f",
+     "Want to know yours?"
+    ],
+    [
+     "m",
+     "Count for thirty seconds, then double it."
+    ]
+   ],
+   "step": [
+    0.6,
+    0.5
+   ],
+   "breath": 0
+  },
+  {
+   "motion": "me",
+   "a": "What's your\nnumber?",
+   "b": "Tell us in the comments",
+   "pos": "t",
+   "vo": [
+    [
+     "f",
+     "Tell us your number in the comments. Follow for more!"
+    ]
+   ],
+   "step": [
+    0.55,
+    0.5
+   ],
+   "breath": 0.02
+  }
+ ],
+ "tmb": 3
+}

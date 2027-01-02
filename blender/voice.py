@@ -21,9 +21,15 @@ def clean(a,sr):
     return a/np.sqrt((a[np.abs(a)>.02]**2).mean())*.15
 def say(t,v,sp):
     a,sr=k.create(t,voice=STY[v].astype('f'),speed=sp,lang='en-us'); return clean(a,sr)
+VN={'f':'female','m':'male'}
 if __name__=='__main__':
     ep,v=sys.argv[1],sys.argv[2]; out=sys.argv[3] if len(sys.argv)>3 else 'vo'; os.makedirs(out,exist_ok=True)
     for i,x in enumerate(json.load(open(f'eps/ep{ep}.json'))['shots']):
-        sp=.95; a=say(x['vo'],v,sp)
-        while len(a)/SR>4.25: sp+=.05; a=say(x['vo'],v,sp)
-        sf.write(f'{out}/ep{ep}_{i+1}.wav',np.clip(a,-.99,.99),SR); print(v,i+1,round(len(a)/SR,2),'speed',round(sp,2),'peak',round(np.abs(a).max(),2),x['vo'],flush=True)
+        L_=x['vo'] if isinstance(x['vo'],list) else [[v[0],x['vo']]]; sp=.95      # a line can be shared: [["f","..."],["m","..."]]
+        def make(sp):
+            P=[say(t,VN[w],sp) for w,t in L_]; r=[P[0]]
+            for p in P[1:]: r+=[np.zeros(int(.16*SR)),p]
+            return np.concatenate(r)
+        a=make(sp)
+        while len(a)/SR>4.25: sp+=.05; a=make(sp)
+        sf.write(f'{out}/ep{ep}_{i+1}.wav',np.clip(a,-.99,.99),SR); print(i+1,round(len(a)/SR,2),'speed',round(sp,2),L_,flush=True)

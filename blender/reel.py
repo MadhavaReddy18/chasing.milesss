@@ -4,6 +4,7 @@ S=int(argv('shot','1')); RES=float(argv('res','1')); SPP=int(argv('spp','24')); 
 EP=argv('ep','01'); INFO=json.load(open(f'eps/ep{EP}.json')); SX=(INFO['shots']+INFO.get('extra',[]))[S-1]; MOTION=SX['motion']; SLOW=SX.get('slow',1)
 exec(open('scene.py').read())
 FPS=int(round(24/SLOW))      # slow motion: time and motion blur both follow
+if os.path.exists(f'eps/ep{EP}_pre.py'): exec(open(f'eps/ep{EP}_pre.py').read())
 setup_runner(); H=hair(); world(.5); key()
 v=SPEED
 def ez(t,a,b): k=min(max(t/5/SLOW,0),1); return a+(b-a)*(k*.7+.3*k*k*(3-2*k))
@@ -12,6 +13,7 @@ ph=lambda k:PHASE[min(k,len(PHASE))-1]
 PHASE=json.load(open(f'eps/ep{EP}_phase.json'))
 exec(open(f'eps/ep{EP}.py').read())
 render_setup(int(round(864*RES/2)*2),int(round(1536*RES*float(argv('hh','1'))/2)*2),SPP,EXP,NOISE)
+if INFO.get('tmb'): sc.cycles.transparent_max_bounces=INFO['tmb']; sc.cycles.max_bounces=3; sc.cycles.diffuse_bounces=1
 a=[int(x) for x in FR.split('-')]; fr=range(a[0],a[-1]+1,int(argv('step','1')))
 os.makedirs(OUT,exist_ok=True)
 for f in fr:

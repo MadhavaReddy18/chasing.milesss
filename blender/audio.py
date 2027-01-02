@@ -5,7 +5,7 @@ def bp(x,lo,hi,o=2): return sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),
 def lp(x,f,o=2): return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
 def hp(x,f,o=2): return sosfilt(butter(o,f,'high',fs=SR,output='sos'),x)
 import sys,json
-EP=sys.argv[1]; INFO=json.load(open(f'eps/ep{EP}.json')); SH_=INFO['shots']; BEAT=.3792
+EP=sys.argv[1]; INFO=json.load(open(f'eps/ep{EP}.json')); SH_=INFO['shots']; BEAT=INFO.get('beat',.3792)
 GA={}
 for m in {s['motion'] for s in SH_}:
     C=np.load(f'cycle_{m}.npz'); T=len(C['Outsole_L']); on={}
